@@ -121,3 +121,42 @@ footer { background: var(--footer-bg); border-top: 1px solid var(--border); padd
   select, input[type="text"] { width: 100%; }
   .nav-links { margin-left: 0; }
 }
+
+/* ---- Subtle motion (fast, calm, no bounce/spin/parallax) ---- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.hero { animation: fadeUp 240ms ease both; }
+.tool-box { animation: fadeUp 240ms ease both; }
+.card { animation: fadeUp 240ms ease both; }
+.card:nth-child(2) { animation-delay: 40ms; }
+.card:nth-child(3) { animation-delay: 80ms; }
+
+.card, .btn, .theme-btn, .copy-btn {
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.card:hover { transform: translateY(-3px); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.copy-btn:active { transform: scale(0.95); }
+.theme-btn:active { transform: scale(0.95); }
+
+/* Results fade in gently, lightly staggered so the last item still lands under ~300ms */
+.result-item { animation: fadeIn 180ms ease both; }
+.result-item:nth-child(2) { animation-delay: 12ms; }
+.result-item:nth-child(3) { animation-delay: 24ms; }
+.result-item:nth-child(4) { animation-delay: 36ms; }
+.result-item:nth-child(5) { animation-delay: 48ms; }
+.result-item:nth-child(6) { animation-delay: 60ms; }
+.result-item:nth-child(7) { animation-delay: 72ms; }
+.result-item:nth-child(8) { animation-delay: 84ms; }
+.result-item:nth-child(9) { animation-delay: 96ms; }
+.result-item:nth-child(10) { animation-delay: 108ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
