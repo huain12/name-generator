@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Name Generator — 160+ Boy, Girl &amp; Unisex Names with Meanings | NameForge</title>
-<meta name="description" content="Free baby name generator: pick Boy, Girl or Unisex and get 10 beautiful baby names with meanings in one click. Copy your favourite instantly — no sign-up.">
+<title>Baby Name Generator — 330+ Boy, Girl &amp; Unisex Names by Religion with Meanings | NameForge</title>
+<meta name="description" content="Free baby name generator: pick Boy, Girl or Unisex, filter by religion (Muslim, Hindu, Christian, Sikh, Jewish, Buddhist) and get 10 beautiful baby names with meanings in one click. Copy your favourite instantly — no sign-up.">
 <meta property="og:title" content="Baby Name Generator — Names with Meanings | NameForge">
-<meta property="og:description" content="Generate 10 boy, girl or unisex baby names with meanings in one click. Free, instant, no sign-up.">
+<meta property="og:description" content="Generate 10 boy, girl or unisex baby names by religion with meanings in one click. Free, instant, no sign-up.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://huain12.github.io/name-generator/tools/baby-name-generator.html">
 <meta property="og:image" content="https://huain12.github.io/name-generator/assets/favicon.svg">
@@ -30,7 +30,7 @@
 <main>
   <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Baby Name Generator</p>
   <h1>Baby Name Generator</h1>
-  <p style="color: var(--muted)">Choose Boy, Girl or Unisex and get 10 beautiful baby names — each with a short meaning. Tap a name's Copy button to save it.</p>
+  <p style="color: var(--muted)">Choose Boy, Girl or Unisex, filter by religion, and get 10 beautiful baby names — each with a short meaning. Tap a name's Copy button to save it.</p>
 
   <section class="tool-box">
     <div class="controls">
@@ -39,6 +39,16 @@
         <option value="boy">Boy</option>
         <option value="girl">Girl</option>
         <option value="unisex">Unisex</option>
+      </select>
+      <label for="religion">Religion:</label>
+      <select id="religion">
+        <option value="all">All Religions</option>
+        <option value="muslim">Muslim</option>
+        <option value="hindu">Hindu</option>
+        <option value="christian">Christian</option>
+        <option value="sikh">Sikh</option>
+        <option value="jewish">Jewish</option>
+        <option value="buddhist">Buddhist</option>
       </select>
       <button class="btn" id="generateBtn" type="button">Generate names</button>
       <button class="btn secondary" id="regenBtn" type="button">Regenerate</button>
@@ -50,7 +60,7 @@
     <h2>How to choose a baby name</h2>
     <p>A baby name stays for life, so take your time. Shortlist a few favourites from the generator, say each one out loud with your family name, and check what it means — a beautiful meaning makes a name even more special.</p>
     <h2>Popular baby name ideas</h2>
-    <p>Classic names like Aarav, Ananya and Kabir stay popular because they are easy to say and carry lovely meanings. Unisex names like Alex, Riley and Kai work for any child and feel modern. Use the generator as many times as you like — every click gives you 10 fresh ideas.</p>
+    <p>Classic names like Aarav, Ananya and Kabir stay popular because they are easy to say and carry lovely meanings. Unisex names like Alex, Riley and Kai work for any child and feel modern. Use the religion filter to find Muslim, Hindu, Christian, Sikh, Jewish or Buddhist names, or leave it on All Religions to browse everything. Use the generator as many times as you like — every click gives you 10 fresh ideas.</p>
   </section>
 </main>
 <footer>
@@ -66,28 +76,165 @@
 <script src="../assets/theme.js"></script>
 <script>
 var NAMES = {
-  boy: [
-    ["Aarav","peaceful"],["Arjun","bright and shining"],["Vihaan","dawn, morning"],["Kabir","great, powerful"],["Reyansh","ray of light"],["Aditya","the sun"],["Rohan","ascending, rising"],["Vivaan","full of life"],["Ayaan","gift of God"],["Ishaan","the sun, lord Shiva"],
-    ["Aarush","first ray of the sun"],["Dev","godlike, divine"],["Yash","fame, glory"],["Nikhil","complete, whole"],["Karan","ray of light"],["Varun","god of water"],["Sahil","shore, coast"],["Rahul","efficient, able"],["Aman","peace, safety"],["Vikram","brave, valorous"],
-    ["Arnav","ocean"],["Dhruv","pole star, firm"],["Manav","human, mankind"],["Parth","another name of Arjun"],["Neil","champion, blue"],["Om","sacred sound"],["Raj","king"],["Samarth","capable, powerful"],["Tanmay","absorbed, engrossed"],["Veer","brave, hero"],
-    ["Yuvraj","prince"],["Advik","unique"],["Atharv","first Veda, knowledge"],["Darsh","sight, vision"],["Ekansh","whole, complete"],["Fateh","victory"],["Garv","pride"],["Harsh","joy, happiness"],["Jai","victory"],["Krish","Lord Krishna"],
-    ["Laksh","aim, target"],["Madhav","Lord Krishna"],["Nakul","one of the Pandavas"],["Pranav","sacred syllable Om"],["Rishi","sage, seer"],["Samar","war, battle"],["Tejas","brilliance, sharpness"],["Uday","sunrise, to rise"],["Ved","knowledge, sacred text"],["Yashas","fame, success"],
-    ["Zain","beauty, grace"],["Aryan","noble, honourable"],["Devansh","part of God"],["Hrithik","from the heart"],["Jayden","thankful, God has heard"],["Kiaan","king, grace of God"],["Rian","little king"],["Shaurya","bravery, valour"],["Viaan","full of life"],["Rehan","favoured by God"]
-  ],
-  girl: [
-    ["Ananya","unique, matchless"],["Diya","lamp, light"],["Meera","devotee, saint"],["Sara","princess, pure"],["Aisha","alive, living"],["Priya","beloved, dear"],["Kavya","poetry"],["Naina","eyes"],["Riya","singer, graceful"],["Tara","star"],
-    ["Zara","flower, princess"],["Ira","earth, goddess Saraswati"],["Myra","beloved, sweet"],["Sana","praise, prayer"],["Aadhya","first, beginning"],["Anika","grace, brilliance"],["Kiara","dark-haired, bright"],["Navya","new, young"],["Saanvi","goddess Lakshmi"],["Trisha","noble, graceful"],
-    ["Vanya","grace of God"],["Alia","exalted, noble"],["Dia","lamp, divine light"],["Elena","bright, shining light"],["Freya","Norse goddess of love"],["Gia","life"],["Hana","flower, happiness"],["Ivy","vine plant, faithfulness"],["Jasmine","fragrant flower"],["Leah","delicate, graceful"],
-    ["Maya","illusion, magic"],["Nadia","hope"],["Olivia","olive tree, peace"],["Pari","fairy, angel"],["Rhea","flowing stream"],["Sanya","praise, distinguished"],["Tanya","fairy queen"],["Uma","goddess Parvati"],["Veda","knowledge"],["Wren","small songbird"],
-    ["Xenia","hospitable, kind"],["Yara","small butterfly"],["Zoya","life, alive"],["Amara","eternal, graceful"],["Bella","beautiful"],["Cleo","glory, fame"],["Daisy","day's eye flower"],["Elina","bright, shining"],["Fiona","fair, white"],["Hazel","hazel tree, wise"],
-    ["Isla","island"],["Jade","precious green stone"],["Kara","pure, beloved"],["Lila","night, divine play"],["Mira","wonderful, peace"],["Nina","little girl, grace"],["Opal","precious gemstone"],["Rania","queen, gazing"],["Sia","goddess, victory"],["Tia","princess"]
-  ],
-  unisex: [
-    ["Alex","defender of mankind"],["Jordan","flowing down"],["Taylor","tailor, to cut"],["Riley","courageous"],["Avery","ruler of elves"],["Quinn","wise, chief"],["Skyler","scholar"],["Robin","bright fame"],["Charlie","free person"],["Sam","told by God"],
-    ["Jamie","supplanter"],["Casey","brave, vigilant"],["Morgan","sea-born"],["Dakota","friend, ally"],["Emerson","brave, powerful"],["Finley","fair warrior"],["Hayden","fire, heather"],["Jessie","God is gracious"],["Kai","sea"],["Logan","little hollow"],
-    ["Noel","born on Christmas"],["Parker","park keeper"],["Reese","ardent, fiery"],["Rowan","rowan tree"],["Sage","wise, healing herb"],["Shiloh","peaceful"],["Sydney","wide meadow"],["Devin","poet, divine"],["Ellis","kind, benevolent"],["Frankie","free"],
-    ["Harper","harp player"],["Indigo","deep blue dye"],["Jules","youthful"],["Kendall","valley of the Kent"],["Lane","narrow road"],["Micah","who is like God"],["Nico","victory of the people"],["Peyton","fighting man's estate"],["River","flowing water"],["Wren","small songbird"]
-  ]
+  boy: {
+    muslim: [
+    ["Ayaan", "gift of God"], ["Zain", "beauty, grace"], ["Rehan", "favoured by God"],
+    ["Kabir", "great, powerful"], ["Ahmed", "most praised"], ["Ali", "exalted, noble"],
+    ["Omar", "long-lived, flourishing"], ["Hassan", "handsome, good"], ["Hussain", "handsome, little"],
+    ["Bilal", "moisture, water"], ["Hamza", "lion, strong"], ["Yusuf", "God increases"],
+    ["Ibrahim", "father of many"], ["Musa", "drawn from water"], ["Dawood", "beloved"],
+    ["Salman", "safe, secure"], ["Farhan", "happy, joyful"], ["Imran", "prosperity"],
+    ["Tariq", "morning star"], ["Usman", "baby bustard, wise"], ["Zaid", "growth, abundance"],
+    ["Rayan", "luxuriant, well-watered"], ["Arham", "most merciful"], ["Daniyal", "God is my judge"],
+    ["Faizan", "generosity, grace"]
+    ],
+    hindu: [
+    ["Aarav", "peaceful"], ["Arjun", "bright and shining"], ["Vihaan", "dawn, morning"],
+    ["Reyansh", "ray of light"], ["Aditya", "the sun"], ["Rohan", "ascending, rising"],
+    ["Vivaan", "full of life"], ["Ishaan", "the sun, lord Shiva"], ["Aarush", "first ray of the sun"],
+    ["Dev", "godlike, divine"], ["Yash", "fame, glory"], ["Nikhil", "complete, whole"],
+    ["Karan", "ray of light"], ["Varun", "god of water"], ["Sahil", "shore, coast"],
+    ["Rahul", "efficient, able"], ["Vikram", "brave, valorous"], ["Arnav", "ocean"],
+    ["Dhruv", "pole star, firm"], ["Manav", "human, mankind"], ["Parth", "another name of Arjun"],
+    ["Om", "sacred sound"], ["Raj", "king"], ["Samarth", "capable, powerful"],
+    ["Tanmay", "absorbed, engrossed"], ["Veer", "brave, hero"], ["Yuvraj", "prince"],
+    ["Advik", "unique"], ["Atharv", "first Veda, knowledge"], ["Darsh", "sight, vision"],
+    ["Ekansh", "whole, complete"], ["Garv", "pride"], ["Harsh", "joy, happiness"],
+    ["Jai", "victory"], ["Krish", "Lord Krishna"], ["Laksh", "aim, target"],
+    ["Madhav", "Lord Krishna"], ["Nakul", "one of the Pandavas"], ["Pranav", "sacred syllable Om"],
+    ["Rishi", "sage, seer"], ["Samar", "war, battle"], ["Tejas", "brilliance, sharpness"],
+    ["Uday", "sunrise, to rise"], ["Ved", "knowledge, sacred text"], ["Yashas", "fame, success"],
+    ["Aryan", "noble, honourable"], ["Devansh", "part of God"], ["Hrithik", "from the heart"],
+    ["Kiaan", "king, grace of God"], ["Rian", "little king"], ["Shaurya", "bravery, valour"],
+    ["Viaan", "full of life"]
+    ],
+    christian: [
+    ["Liam", "strong-willed warrior"], ["James", "supplanter"], ["Lucas", "bringer of light"],
+    ["Ethan", "strong, firm"], ["Mason", "stoneworker"], ["Oliver", "olive tree"],
+    ["Elijah", "my God is Yahweh"], ["Benjamin", "son of the right hand"], ["Henry", "ruler of the home"],
+    ["Alexander", "defender of mankind"], ["Daniel", "God is my judge"], ["Matthew", "gift of God"],
+    ["Joseph", "God will increase"], ["Michael", "who is like God"], ["Gabriel", "God is my strength"],
+    ["Joshua", "God is salvation"], ["Nathan", "gift of God"], ["Andrew", "manly, brave"],
+    ["Luke", "light-giving"], ["Jayden", "thankful, God has heard"], ["Neil", "champion, blue"],
+    ["Leo", "lion"], ["Felix", "happy, fortunate"], ["Hugo", "mind, intellect"],
+    ["Oscar", "divine spear"], ["Max", "greatest"], ["Jack", "God is gracious"],
+    ["George", "farmer"], ["William", "resolute protector"]
+    ],
+    sikh: [
+    ["Fateh", "victory"], ["Arjan", "noble, brave"], ["Harman", "heart of God"],
+    ["Jaskaran", "singing God's praise"], ["Navdeep", "new lamp"], ["Prabhjot", "light of God"],
+    ["Rajdeep", "royal lamp"], ["Gurpreet", "love of the Guru"], ["Harpreet", "love of God"],
+    ["Sukhdeep", "lamp of peace"], ["Amrit", "nectar, immortal"], ["Baljit", "mighty victory"],
+    ["Jaspreet", "love of praise"], ["Simranjeet", "victory of meditation"], ["Harjit", "victory of God"]
+    ],
+    jewish: [
+    ["Noah", "rest, comfort"], ["Eli", "my God"], ["Levi", "joined, attached"],
+    ["Ezra", "help"], ["Asher", "happy, blessed"], ["Jonah", "dove"],
+    ["Micah", "who is like God"], ["Caleb", "faithful, devoted"], ["Isaac", "laughter"],
+    ["Samuel", "heard by God"], ["David", "beloved"], ["Aaron", "mountain of strength"],
+    ["Adam", "man, earth"], ["Seth", "appointed"]
+    ],
+    buddhist: [
+    ["Siddhartha", "one who achieves his goal"], ["Ananda", "bliss, joy"], ["Bodhi", "awakening, enlightenment"],
+    ["Tenzin", "holder of teachings"], ["Karma", "action, destiny"], ["Dorje", "thunderbolt, indestructible"],
+    ["Lobsang", "kind-hearted"], ["Nawang", "powerful speech"], ["Sonam", "merit, good fortune"],
+    ["Pema", "lotus"], ["Tashi", "auspicious, good luck"], ["Jigme", "fearless"]
+    ]
+  },
+  girl: {
+    muslim: [
+    ["Aisha", "alive, living"], ["Sara", "princess, pure"], ["Zara", "flower, princess"],
+    ["Sana", "praise, prayer"], ["Hana", "flower, happiness"], ["Nadia", "hope"],
+    ["Rania", "queen, gazing"], ["Zoya", "life, alive"], ["Yara", "small butterfly"],
+    ["Alia", "exalted, noble"], ["Pari", "fairy, angel"], ["Maryam", "beloved, pure"],
+    ["Fatima", "one who abstains"], ["Khadija", "premature child, trustworthy"], ["Amina", "trustworthy, faithful"],
+    ["Layla", "night"], ["Amira", "princess"], ["Huda", "guidance"],
+    ["Safiya", "pure, sincere"], ["Salma", "peaceful, safe"], ["Yasmin", "jasmine flower"],
+    ["Ayesha", "alive, living"], ["Farah", "joy, happiness"], ["Hira", "diamond"],
+    ["Zainab", "fragrant flower"]
+    ],
+    hindu: [
+    ["Ananya", "unique, matchless"], ["Diya", "lamp, light"], ["Meera", "devotee, saint"],
+    ["Priya", "beloved, dear"], ["Kavya", "poetry"], ["Naina", "eyes"],
+    ["Riya", "singer, graceful"], ["Tara", "star"], ["Ira", "earth, goddess Saraswati"],
+    ["Aadhya", "first, beginning"], ["Anika", "grace, brilliance"], ["Navya", "new, young"],
+    ["Saanvi", "goddess Lakshmi"], ["Trisha", "noble, graceful"], ["Vanya", "grace of God"],
+    ["Sanya", "praise, distinguished"], ["Uma", "goddess Parvati"], ["Veda", "knowledge"],
+    ["Sia", "goddess, victory"], ["Myra", "beloved, sweet"], ["Dia", "lamp, divine light"],
+    ["Ishita", "desired, wished for"], ["Anaya", "caring, without a leader"], ["Lakshmi", "goddess of fortune"],
+    ["Radha", "beloved of Krishna"], ["Divya", "divine, heavenly"], ["Shreya", "auspicious, beautiful"],
+    ["Tanvi", "delicate, beautiful"], ["Asha", "hope, wish"], ["Neha", "love, affection"]
+    ],
+    christian: [
+    ["Elena", "bright, shining light"], ["Freya", "Norse goddess of love"], ["Gia", "life"],
+    ["Ivy", "vine plant, faithfulness"], ["Jasmine", "fragrant flower"], ["Maya", "illusion, magic"],
+    ["Olivia", "olive tree, peace"], ["Rhea", "flowing stream"], ["Tanya", "fairy queen"],
+    ["Xenia", "hospitable, kind"], ["Amara", "eternal, graceful"], ["Bella", "beautiful"],
+    ["Cleo", "glory, fame"], ["Daisy", "day's eye flower"], ["Elina", "bright, shining"],
+    ["Fiona", "fair, white"], ["Hazel", "hazel tree, wise"], ["Isla", "island"],
+    ["Jade", "precious green stone"], ["Kara", "pure, beloved"], ["Lila", "night, divine play"],
+    ["Mira", "wonderful, peace"], ["Nina", "little girl, grace"], ["Opal", "precious gemstone"],
+    ["Tia", "princess"], ["Wren", "small songbird"], ["Emma", "whole, universal"],
+    ["Sophia", "wisdom"], ["Ava", "life, voice"]
+    ],
+    sikh: [
+    ["Simran", "meditation, remembrance"], ["Gurleen", "absorbed in the Guru"], ["Harleen", "absorbed in God"],
+    ["Jasleen", "absorbed in praise"], ["Navleen", "new and absorbed"], ["Prabhleen", "absorbed in God"],
+    ["Manpreet", "love of the mind"], ["Sukhmani", "peace of mind"], ["Harjot", "light of God"],
+    ["Navjot", "new light"], ["Gurjot", "light of the Guru"], ["Dilpreet", "love of the heart"],
+    ["Balpreet", "love of strength"]
+    ],
+    jewish: [
+    ["Sarah", "princess"], ["Rebecca", "to bind, captivating"], ["Rachel", "ewe, lamb"],
+    ["Esther", "star"], ["Ruth", "friend, companion"], ["Miriam", "beloved, wished-for child"],
+    ["Hannah", "grace, favour"], ["Leah", "delicate, graceful"], ["Naomi", "pleasantness"],
+    ["Abigail", "father's joy"], ["Talia", "dew from heaven"], ["Noa", "movement"],
+    ["Shira", "song, poetry"], ["Yael", "mountain goat"]
+    ],
+    buddhist: [
+    ["Metta", "loving-kindness"], ["Karuna", "compassion"], ["Drolma", "female saviour, Tara"],
+    ["Yangchen", "melodious"], ["Dechen", "great bliss"], ["Choden", "devout, religious"],
+    ["Lhamo", "goddess"], ["Dolma", "saviouress, Tara"], ["Jetsun", "venerable, noble"],
+    ["Ani", "nun, peaceful"], ["Sangye", "Buddha, awakened one"], ["Chime", "deathless, immortal"]
+    ]
+  },
+  unisex: {
+    muslim: [
+    ["Noor", "light"], ["Iman", "faith"], ["Amal", "hope, aspiration"],
+    ["Ilham", "inspiration"], ["Nur", "light"], ["Amani", "wishes, peace"]
+    ],
+    hindu: [
+    ["Kiran", "ray of light"], ["Nitya", "eternal"], ["Arya", "noble"],
+    ["Anu", "atom, small"], ["Shanti", "peace"], ["Jyoti", "light, flame"]
+    ],
+    christian: [
+    ["Alex", "defender of mankind"], ["Jordan", "flowing down"], ["Taylor", "tailor, to cut"],
+    ["Riley", "courageous"], ["Avery", "ruler of elves"], ["Quinn", "wise, chief"],
+    ["Skyler", "scholar"], ["Robin", "bright fame"], ["Charlie", "free person"],
+    ["Sam", "told by God"], ["Jamie", "supplanter"], ["Casey", "brave, vigilant"],
+    ["Morgan", "sea-born"], ["Dakota", "friend, ally"], ["Emerson", "brave, powerful"],
+    ["Finley", "fair warrior"], ["Hayden", "fire, heather"], ["Jessie", "God is gracious"],
+    ["Parker", "park keeper"], ["Reese", "ardent, fiery"], ["Rowan", "rowan tree"],
+    ["Sage", "wise, healing herb"], ["Sydney", "wide meadow"], ["Devin", "poet, divine"],
+    ["Ellis", "kind, benevolent"], ["Frankie", "free"], ["Harper", "harp player"],
+    ["Indigo", "deep blue dye"], ["Jules", "youthful"], ["Kendall", "valley of the Kent"],
+    ["Lane", "narrow road"], ["Nico", "victory of the people"], ["Peyton", "fighting man's estate"],
+    ["River", "flowing water"], ["Logan", "little hollow"], ["Noel", "born on Christmas"],
+    ["Kai", "sea"]
+    ],
+    sikh: [
+    ["Jot", "light, flame"], ["Deep", "lamp, light"], ["Preet", "love"],
+    ["Sukh", "peace, comfort"], ["Jas", "praise"]
+    ],
+    jewish: [
+    ["Shiloh", "peaceful"], ["Ariel", "lion of God"], ["Eden", "delight, paradise"],
+    ["Adar", "noble, exalted"]
+    ],
+    buddhist: [
+    ["Dawa", "moon"], ["Sangay", "Buddha"], ["Namgyal", "victorious"],
+    ["Chodron", "devout one"]
+    ]
+  }
 };
 function pickTen(list) {
   var copy = list.slice();
@@ -111,12 +258,29 @@ function fallbackCopy(text) {
   try { document.execCommand('copy'); } catch (e) {}
   document.body.removeChild(ta);
 }
+function getPool(gender, religion) {
+  var g = NAMES[gender] || NAMES.boy;
+  if (religion === 'all') {
+    var all = [];
+    Object.keys(g).forEach(function (r) { all = all.concat(g[r]); });
+    return all;
+  }
+  return g[religion] || [];
+}
 function generate() {
   var gender = document.getElementById('gender').value;
-  var list = NAMES[gender] || NAMES.boy;
-  var picked = pickTen(list);
+  var religion = document.getElementById('religion').value;
+  var list = getPool(gender, religion);
   var box = document.getElementById('results');
   box.innerHTML = '';
+  if (!list.length) {
+    var note = document.createElement('p');
+    note.className = 'empty-note';
+    note.textContent = 'No names found for this combination yet — try All Religions.';
+    box.appendChild(note);
+    return;
+  }
+  var picked = pickTen(list);
   picked.forEach(function (item) {
     var div = document.createElement('div');
     div.className = 'result-item';
@@ -134,6 +298,7 @@ function generate() {
 document.getElementById('generateBtn').addEventListener('click', generate);
 document.getElementById('regenBtn').addEventListener('click', generate);
 document.getElementById('gender').addEventListener('change', generate);
+document.getElementById('religion').addEventListener('change', generate);
 generate();
 </script>
 </body>
