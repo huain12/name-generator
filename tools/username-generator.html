@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Username Generator — Cool, Cute &amp; Edgy Usernames for Gaming &amp; Social Media | NameForge</title>
+<meta name="description" content="Free username generator: pick Cool, Cute or Edgy and get 10 unique usernames for gaming, Instagram, TikTok and more. Copy your favourite instantly — no sign-up.">
+<meta property="og:title" content="Username Generator — Cool, Cute &amp; Edgy Usernames | NameForge">
+<meta property="og:description" content="Generate 10 cool, cute or edgy usernames for gaming and social media in one click. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/name-generator/tools/username-generator.html">
+<meta property="og:image" content="https://huain12.github.io/name-generator/assets/favicon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="../index.html"><img src="../assets/favicon.svg" alt="NameForge logo"><span>NameForge</span></a>
+    <div class="nav-links">
+      <a href="baby-name-generator.html">Baby Names</a>
+      <a href="business-name-generator.html">Business Names</a>
+      <a href="username-generator.html" class="active">Usernames</a>
+      <button class="theme-btn" id="themeBtn" type="button">Light</button>
+    </div>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Username Generator</p>
+  <h1>Username Generator</h1>
+  <p style="color: var(--muted)">Pick a style and get 10 unique usernames for gaming, Instagram, TikTok, Discord and more. Tap Copy to save your favourite.</p>
+
+  <section class="tool-box">
+    <div class="controls">
+      <label for="style">Style:</label>
+      <select id="style">
+        <option value="cool">Cool</option>
+        <option value="cute">Cute</option>
+        <option value="edgy">Edgy</option>
+      </select>
+      <button class="btn" id="generateBtn" type="button">Generate usernames</button>
+      <button class="btn secondary" id="regenBtn" type="button">Regenerate</button>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section class="seo-content">
+    <h2>How to pick a good username</h2>
+    <p>A good username is short, easy to remember and fits your style. Cool names suit competitive games, cute names suit social profiles, and edgy names stand out in a crowd. Avoid long strings of random numbers — one or two digits at the end look much cleaner.</p>
+    <h2>Where to use these usernames</h2>
+    <p>Use them on PUBG, Free Fire, Fortnite, Discord, Instagram, TikTok, YouTube or Twitch. If a name is already taken, hit regenerate or add a small number at the end — the generator gives you fresh options every click.</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 NameForge — Free Name Generator</p>
+    <div class="footer-links">
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/theme.js"></script>
+<script>
+var ADJ = {
+  cool: ["Shadow","Storm","Iron","Night","Blaze","Frost","Ghost","Turbo","Cyber","Neon","Phantom","Rogue","Steel","Thunder","Vortex","Zero","Astro","Hyper","Lunar","Solar","Rapid","Silent","Crimson","Electric"],
+  cute: ["Bubbly","Fluffy","Honey","Sweet","Peachy","Cuddly","Sunny","Dreamy","Sparkly","Snuggly","Bouncy","Giggly","Marshmallow","Cookie","Cupcake","Jelly","Lolly","Milky","Pinky","Rosy","Cherry","Pudding","Waffles","Toffee"],
+  edgy: ["Dark","Venom","Reaper","Savage","Chaos","Toxic","Grim","Psycho","Rabid","Sinister","Wicked","Lethal","Menace","Viper","Demon","Hell","Blood","Skull","Dagger","Crypt","Riot","Feral","Onyx","Raven"]
+};
+var NOUNS = ["Wolf","Fox","Panda","Tiger","Eagle","Dragon","Falcon","Cobra","Raven","Lion","Ninja","Warrior","Rider","Hunter","Gamer","Wizard","Knight","Star","Moon","Comet","Rocket","Shark","Viper","Hawk","Bear"];
+var NUMBERS = ["7","11","24","42","69","77","99","01","23","88"];
+var SUFFIXES = ["_x","_yt",".official","x","","_"];
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function copyText(btn, text) {
+  function done() { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function makeOne(style) {
+  var adjs = ADJ[style] || ADJ.cool;
+  var a = adjs[Math.floor(Math.random() * adjs.length)];
+  var n = NOUNS[Math.floor(Math.random() * NOUNS.length)];
+  var r = Math.random();
+  if (r < 0.45) { return a + n + NUMBERS[Math.floor(Math.random() * NUMBERS.length)]; }
+  if (r < 0.75) { return a + n + SUFFIXES[Math.floor(Math.random() * SUFFIXES.length)]; }
+  return a + n;
+}
+function generate() {
+  var style = document.getElementById('style').value;
+  var seen = {};
+  var out = [];
+  var guard = 0;
+  while (out.length < 10 && guard < 200) {
+    guard++;
+    var u = makeOne(style);
+    if (!seen[u]) { seen[u] = true; out.push(u); }
+  }
+  var box = document.getElementById('results');
+  box.innerHTML = '';
+  out.forEach(function (name) {
+    var div = document.createElement('div');
+    div.className = 'result-item';
+    var span = document.createElement('span');
+    span.innerHTML = '<span class="name"></span>';
+    span.querySelector('.name').textContent = name;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () { copyText(btn, name); });
+    div.appendChild(span); div.appendChild(btn);
+    box.appendChild(div);
+  });
+}
+document.getElementById('generateBtn').addEventListener('click', generate);
+document.getElementById('regenBtn').addEventListener('click', generate);
+document.getElementById('style').addEventListener('change', generate);
+generate();
+</script>
+</body>
+</html>

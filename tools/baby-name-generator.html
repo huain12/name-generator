@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Name Generator — 160+ Boy, Girl &amp; Unisex Names with Meanings | NameForge</title>
+<meta name="description" content="Free baby name generator: pick Boy, Girl or Unisex and get 10 beautiful baby names with meanings in one click. Copy your favourite instantly — no sign-up.">
+<meta property="og:title" content="Baby Name Generator — Names with Meanings | NameForge">
+<meta property="og:description" content="Generate 10 boy, girl or unisex baby names with meanings in one click. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/name-generator/tools/baby-name-generator.html">
+<meta property="og:image" content="https://huain12.github.io/name-generator/assets/favicon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="../index.html"><img src="../assets/favicon.svg" alt="NameForge logo"><span>NameForge</span></a>
+    <div class="nav-links">
+      <a href="baby-name-generator.html" class="active">Baby Names</a>
+      <a href="business-name-generator.html">Business Names</a>
+      <a href="username-generator.html">Usernames</a>
+      <button class="theme-btn" id="themeBtn" type="button">Light</button>
+    </div>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Baby Name Generator</p>
+  <h1>Baby Name Generator</h1>
+  <p style="color: var(--muted)">Choose Boy, Girl or Unisex and get 10 beautiful baby names — each with a short meaning. Tap a name's Copy button to save it.</p>
+
+  <section class="tool-box">
+    <div class="controls">
+      <label for="gender">Gender:</label>
+      <select id="gender">
+        <option value="boy">Boy</option>
+        <option value="girl">Girl</option>
+        <option value="unisex">Unisex</option>
+      </select>
+      <button class="btn" id="generateBtn" type="button">Generate names</button>
+      <button class="btn secondary" id="regenBtn" type="button">Regenerate</button>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section class="seo-content">
+    <h2>How to choose a baby name</h2>
+    <p>A baby name stays for life, so take your time. Shortlist a few favourites from the generator, say each one out loud with your family name, and check what it means — a beautiful meaning makes a name even more special.</p>
+    <h2>Popular baby name ideas</h2>
+    <p>Classic names like Aarav, Ananya and Kabir stay popular because they are easy to say and carry lovely meanings. Unisex names like Alex, Riley and Kai work for any child and feel modern. Use the generator as many times as you like — every click gives you 10 fresh ideas.</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 NameForge — Free Name Generator</p>
+    <div class="footer-links">
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/theme.js"></script>
+<script>
+var NAMES = {
+  boy: [
+    ["Aarav","peaceful"],["Arjun","bright and shining"],["Vihaan","dawn, morning"],["Kabir","great, powerful"],["Reyansh","ray of light"],["Aditya","the sun"],["Rohan","ascending, rising"],["Vivaan","full of life"],["Ayaan","gift of God"],["Ishaan","the sun, lord Shiva"],
+    ["Aarush","first ray of the sun"],["Dev","godlike, divine"],["Yash","fame, glory"],["Nikhil","complete, whole"],["Karan","ray of light"],["Varun","god of water"],["Sahil","shore, coast"],["Rahul","efficient, able"],["Aman","peace, safety"],["Vikram","brave, valorous"],
+    ["Arnav","ocean"],["Dhruv","pole star, firm"],["Manav","human, mankind"],["Parth","another name of Arjun"],["Neil","champion, blue"],["Om","sacred sound"],["Raj","king"],["Samarth","capable, powerful"],["Tanmay","absorbed, engrossed"],["Veer","brave, hero"],
+    ["Yuvraj","prince"],["Advik","unique"],["Atharv","first Veda, knowledge"],["Darsh","sight, vision"],["Ekansh","whole, complete"],["Fateh","victory"],["Garv","pride"],["Harsh","joy, happiness"],["Jai","victory"],["Krish","Lord Krishna"],
+    ["Laksh","aim, target"],["Madhav","Lord Krishna"],["Nakul","one of the Pandavas"],["Pranav","sacred syllable Om"],["Rishi","sage, seer"],["Samar","war, battle"],["Tejas","brilliance, sharpness"],["Uday","sunrise, to rise"],["Ved","knowledge, sacred text"],["Yashas","fame, success"],
+    ["Zain","beauty, grace"],["Aryan","noble, honourable"],["Devansh","part of God"],["Hrithik","from the heart"],["Jayden","thankful, God has heard"],["Kiaan","king, grace of God"],["Rian","little king"],["Shaurya","bravery, valour"],["Viaan","full of life"],["Rehan","favoured by God"]
+  ],
+  girl: [
+    ["Ananya","unique, matchless"],["Diya","lamp, light"],["Meera","devotee, saint"],["Sara","princess, pure"],["Aisha","alive, living"],["Priya","beloved, dear"],["Kavya","poetry"],["Naina","eyes"],["Riya","singer, graceful"],["Tara","star"],
+    ["Zara","flower, princess"],["Ira","earth, goddess Saraswati"],["Myra","beloved, sweet"],["Sana","praise, prayer"],["Aadhya","first, beginning"],["Anika","grace, brilliance"],["Kiara","dark-haired, bright"],["Navya","new, young"],["Saanvi","goddess Lakshmi"],["Trisha","noble, graceful"],
+    ["Vanya","grace of God"],["Alia","exalted, noble"],["Dia","lamp, divine light"],["Elena","bright, shining light"],["Freya","Norse goddess of love"],["Gia","life"],["Hana","flower, happiness"],["Ivy","vine plant, faithfulness"],["Jasmine","fragrant flower"],["Leah","delicate, graceful"],
+    ["Maya","illusion, magic"],["Nadia","hope"],["Olivia","olive tree, peace"],["Pari","fairy, angel"],["Rhea","flowing stream"],["Sanya","praise, distinguished"],["Tanya","fairy queen"],["Uma","goddess Parvati"],["Veda","knowledge"],["Wren","small songbird"],
+    ["Xenia","hospitable, kind"],["Yara","small butterfly"],["Zoya","life, alive"],["Amara","eternal, graceful"],["Bella","beautiful"],["Cleo","glory, fame"],["Daisy","day's eye flower"],["Elina","bright, shining"],["Fiona","fair, white"],["Hazel","hazel tree, wise"],
+    ["Isla","island"],["Jade","precious green stone"],["Kara","pure, beloved"],["Lila","night, divine play"],["Mira","wonderful, peace"],["Nina","little girl, grace"],["Opal","precious gemstone"],["Rania","queen, gazing"],["Sia","goddess, victory"],["Tia","princess"]
+  ],
+  unisex: [
+    ["Alex","defender of mankind"],["Jordan","flowing down"],["Taylor","tailor, to cut"],["Riley","courageous"],["Avery","ruler of elves"],["Quinn","wise, chief"],["Skyler","scholar"],["Robin","bright fame"],["Charlie","free person"],["Sam","told by God"],
+    ["Jamie","supplanter"],["Casey","brave, vigilant"],["Morgan","sea-born"],["Dakota","friend, ally"],["Emerson","brave, powerful"],["Finley","fair warrior"],["Hayden","fire, heather"],["Jessie","God is gracious"],["Kai","sea"],["Logan","little hollow"],
+    ["Noel","born on Christmas"],["Parker","park keeper"],["Reese","ardent, fiery"],["Rowan","rowan tree"],["Sage","wise, healing herb"],["Shiloh","peaceful"],["Sydney","wide meadow"],["Devin","poet, divine"],["Ellis","kind, benevolent"],["Frankie","free"],
+    ["Harper","harp player"],["Indigo","deep blue dye"],["Jules","youthful"],["Kendall","valley of the Kent"],["Lane","narrow road"],["Micah","who is like God"],["Nico","victory of the people"],["Peyton","fighting man's estate"],["River","flowing water"],["Wren","small songbird"]
+  ]
+};
+function pickTen(list) {
+  var copy = list.slice();
+  var out = [];
+  while (out.length < 10 && copy.length) {
+    var i = Math.floor(Math.random() * copy.length);
+    out.push(copy.splice(i, 1)[0]);
+  }
+  return out;
+}
+function copyText(btn, text) {
+  function done() { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function generate() {
+  var gender = document.getElementById('gender').value;
+  var list = NAMES[gender] || NAMES.boy;
+  var picked = pickTen(list);
+  var box = document.getElementById('results');
+  box.innerHTML = '';
+  picked.forEach(function (item) {
+    var div = document.createElement('div');
+    div.className = 'result-item';
+    var span = document.createElement('span');
+    span.innerHTML = '<span class="name"></span><span class="meaning"></span>';
+    span.querySelector('.name').textContent = item[0];
+    span.querySelector('.meaning').textContent = item[1];
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () { copyText(btn, item[0]); });
+    div.appendChild(span); div.appendChild(btn);
+    box.appendChild(div);
+  });
+}
+document.getElementById('generateBtn').addEventListener('click', generate);
+document.getElementById('regenBtn').addEventListener('click', generate);
+document.getElementById('gender').addEventListener('change', generate);
+generate();
+</script>
+</body>
+</html>

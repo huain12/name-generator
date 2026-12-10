@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Name Generator — Creative Brand Names from Your Keyword | NameForge</title>
+<meta name="description" content="Free business name generator: type a keyword like coffee or tech and get 10 creative, brandable business names in one click. Copy your favourite instantly — no sign-up.">
+<meta property="og:title" content="Business Name Generator — Brand Names from Your Keyword | NameForge">
+<meta property="og:description" content="Enter a keyword and get 10 creative business names in one click. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huain12.github.io/name-generator/tools/business-name-generator.html">
+<meta property="og:image" content="https://huain12.github.io/name-generator/assets/favicon.svg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="logo" href="../index.html"><img src="../assets/favicon.svg" alt="NameForge logo"><span>NameForge</span></a>
+    <div class="nav-links">
+      <a href="baby-name-generator.html">Baby Names</a>
+      <a href="business-name-generator.html" class="active">Business Names</a>
+      <a href="username-generator.html">Usernames</a>
+      <button class="theme-btn" id="themeBtn" type="button">Light</button>
+    </div>
+  </nav>
+</header>
+<main>
+  <p class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Business Name Generator</p>
+  <h1>Business Name Generator</h1>
+  <p style="color: var(--muted)">Type a keyword for your business — like "coffee", "tech" or "fitness" — and get 10 creative, brandable names built around it.</p>
+
+  <section class="tool-box">
+    <div class="controls">
+      <label for="keyword">Keyword:</label>
+      <input type="text" id="keyword" value="coffee" maxlength="30" placeholder="e.g. coffee">
+      <button class="btn" id="generateBtn" type="button">Generate names</button>
+      <button class="btn secondary" id="regenBtn" type="button">Regenerate</button>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section class="seo-content">
+    <h2>How to pick a business name</h2>
+    <p>A great business name is short, easy to spell and says something about what you do. Try your main product or feeling as the keyword — "coffee", "fresh", "smart" — and see which combinations feel right. Before you settle on one, check that the name is free as a domain and on social media.</p>
+    <h2>What makes a name brandable?</h2>
+    <ul>
+      <li><strong>Short:</strong> one or two words stick in the mind.</li>
+      <li><strong>Clear:</strong> people should guess what you sell.</li>
+      <li><strong>Unique:</strong> avoid names that sound like a big competitor.</li>
+      <li><strong>Flexible:</strong> a name that still fits if you add new products later.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 NameForge — Free Name Generator</p>
+    <div class="footer-links">
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/theme.js"></script>
+<script>
+var PATTERNS = [
+  "{K} Studio","{K} Hub","{K} Labs","The {K} Co.","{K} & Co.","Pure {K}","Urban {K}","{K} Works","{K} Nest","Golden {K}",
+  "Prime {K}","{K} Point","Next {K}","True {K}","Bright {K}","Elite {K}","{K} Lane","Fresh {K}","Royal {K}","Smart {K}",
+  "Apex {K}","{K} Craft","{K} Valley","Blue {K}","{K} House","{K} Avenue","{K} Roots","Little {K}","Modern {K}","{K} & Sons",
+  "Happy {K}","{K} Pro","Daily {K}","{K} Zone","Grand {K}"
+];
+function titleCase(s) {
+  return s.replace(/\w\S*/g, function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
+}
+function copyText(btn, text) {
+  function done() { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function generate() {
+  var input = document.getElementById('keyword');
+  var raw = input.value.trim();
+  var box = document.getElementById('results');
+  box.innerHTML = '';
+  if (!raw) {
+    var note = document.createElement('p');
+    note.className = 'empty-note';
+    note.textContent = 'Please enter a keyword first — for example "coffee", "tech" or "fitness".';
+    box.appendChild(note);
+    input.focus();
+    return;
+  }
+  var keyword = titleCase(raw);
+  var pool = PATTERNS.slice();
+  var out = [];
+  while (out.length < 10 && pool.length) {
+    var i = Math.floor(Math.random() * pool.length);
+    out.push(pool.splice(i, 1)[0].replace(/\{K\}/g, keyword));
+  }
+  out.forEach(function (name) {
+    var div = document.createElement('div');
+    div.className = 'result-item';
+    var span = document.createElement('span');
+    span.innerHTML = '<span class="name"></span>';
+    span.querySelector('.name').textContent = name;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () { copyText(btn, name); });
+    div.appendChild(span); div.appendChild(btn);
+    box.appendChild(div);
+  });
+}
+document.getElementById('generateBtn').addEventListener('click', generate);
+document.getElementById('regenBtn').addEventListener('click', generate);
+document.getElementById('keyword').addEventListener('keydown', function (e) { if (e.key === 'Enter') { generate(); } });
+generate();
+</script>
+</body>
+</html>
